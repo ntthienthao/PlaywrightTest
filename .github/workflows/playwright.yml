@@ -79,7 +79,7 @@ jobs:
       - name: Run UI tests
         run: npx playwright test --project=e2e
       - uses: actions/upload-artifact@v5
-        if: ${{ !cancelled() }}
+        if: always()
         with:
           name: ui-report
           path: playwright-report/
