@@ -77,7 +77,7 @@ jobs:
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Run UI tests
-        run: npx playwright test --project=chromium
+        run: npx playwright test --project=e2e
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
