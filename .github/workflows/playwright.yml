@@ -1,17 +1,86 @@
-name: Playwright Tests
+# name: Playwright Tests
+# on:
+#   push: { branches: [main] }
+#   pull_request: { branches: [main] }
+# jobs:
+#   playwright:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - uses: actions/setup-node@v4
+#         with: { node-version: 20, cache: npm }
+#       - run: npm ci
+#       - run: npx playwright install --with-deps
+#       - run: npm run test
+#       - uses: actions/upload-artifact@v4
+#         if: always()
+#         with: { name: playwright-report, path: playwright-report/ }
+
+
+name: Checks
+
 on:
-  push: { branches: [main] }
-  pull_request: { branches: [main] }
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  playwright:
+  quality:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps
-      - run: npm run test
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: playwright-report, path: playwright-report/ }
+      - run: npm run typecheck
+
+  api-tests:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Run API tests
+        run: npx playwright test --project=api
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: api-report
+          path: playwright-report/
+          retention-days: 14
+
+  ui-tests:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Run UI tests
+        run: npx playwright test --project=chromium
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: ui-report
+          path: playwright-report/
+          retention-days: 14
