@@ -1,12 +1,54 @@
 import { faker } from '@faker-js/faker';
 
-export type FakeUser = { email: string; password: string; fullName: string };
+export type FakeUser = { email: string; password: string; fullName: string; firstName: string; lastName: string; address: string; country: string; state: string; city: string; zipCode: string; mobileNumber: string };
+
+export const userTestData = {
+    validLogin: () => createFakeUser({
+        email: 'usertest@demo.com',
+        password: 'UserPassword123',
+    }),
+
+    invalidLogin: () => createFakeUser({
+        email: 'invalid@example.com',
+        password: 'wrongpassword',
+    }),
+
+    emptyCredentials: () => createFakeUser({
+        fullName: '',
+        email: '',
+        password: '',
+    }),
+
+    validSignup: () => createFakeUser({
+        fullName: 'Test User',
+        email: `qa.playwright.${Date.now()}@example.com`,
+        password: 'UserPassword123',
+    }),
+};
+
+const supportedCountries = [
+    'India',
+    'United States',
+    'Canada',
+    'Australia',
+    'Israel',
+    'New Zealand',
+    'Singapore',
+];
 
 export function createFakeUser(overrides: Partial<FakeUser> = {}): FakeUser {
-  return {
-    fullName: faker.person.fullName(),
-    email: faker.internet.email().toLowerCase(),
-    password: faker.internet.password({ length: 12 }),
-    ...overrides,
-  };
+    return {
+        fullName: faker.person.fullName(),
+        email: faker.internet.email().toLowerCase(),
+        password: faker.internet.password({ length: 12 }),
+        firstName: faker.person.firstName(),
+        lastName: faker.person.lastName(),
+        address: faker.location.streetAddress(),
+        country: faker.helpers.arrayElement(supportedCountries),
+        state: faker.location.state(),
+        city: faker.location.city(),
+        zipCode: faker.location.zipCode(),
+        mobileNumber: faker.phone.number('+1-###-###-####'),
+        ...overrides,
+    };
 }
