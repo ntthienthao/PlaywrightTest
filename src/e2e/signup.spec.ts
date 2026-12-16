@@ -6,7 +6,7 @@ const userSignUp = userTestData.validSignup();
 const userSignIn = userTestData.validLogin();
 const emptyUser = userTestData.emptyCredentials();
 
-test('@regression Sign Up-01: sign up with valid credentials', async ({ loginPage, homePage }) => {
+test('@regression Sign Up-01: sign up with valid credentials', async ({ page, loginPage, homePage }) => {
     await loginPage.open();
     await loginPage.signUp(userSignUp.fullName, userSignUp.email);
     console.log('userSignUp.email:', userSignUp.email);
@@ -16,7 +16,8 @@ test('@regression Sign Up-01: sign up with valid credentials', async ({ loginPag
     await loginPage.clickContinueButton();
     expect(await homePage.isLoggedInAsUser()).toBe(true); 
     await homePage.deleteAccount();
-    expect(await homePage.getDeleteAccountSuccessMessage()).toContain('Account Deleted!');
+    // expect(await homePage.getDeleteAccountSuccessMessage()).toContain('Account Deleted!');
+    await expect.poll(() => homePage.getDeleteAccountSuccessMessage()).toContain('Account Deleted!');
 
 });
 
