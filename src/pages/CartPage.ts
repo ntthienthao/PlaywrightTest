@@ -31,9 +31,14 @@ export class CartPage extends BasePage {
   }
 
   async getTotalPrice(): Promise<number> {
-    const priceText = await this.totalPrice.textContent();
-    return parseFloat(priceText.replace('$', ''));
+  const priceText = await this.totalPrice.textContent();
+
+  if (!priceText) {
+    throw new Error('Total price is empty');
   }
+
+  return Number(priceText.replace(/[^\d.]/g, ''));
+}
 
   private get proceedToCheckoutButton() {
     return this.page.locator('a.check_out');
