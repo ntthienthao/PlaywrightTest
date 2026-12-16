@@ -20,7 +20,7 @@ test('@smoke @regression CART-02: User can remove a product from the cart', asyn
 });
 
 
-test('@smoke @regresion CART-03: User can proceed to checkout from the cart', async ({
+test('@smoke @regression CART-03: User can proceed to checkout from the cart', async ({
   page,
   cartPage,
   productPage,

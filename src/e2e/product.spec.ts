@@ -76,11 +76,5 @@ test('PROD-09: Back to shop after adding product to cart', async ({ productPage 
     expect(await productPage.getAllProducts()).toBeTruthy();
 });
 
-// test('PROD-10: View cart after adding product to cart', async ({ productPage }) => {
-//     await productPage.open();
-//     await productPage.addFirstProductToCart();
-//     await productPage.clickViewCartOnSuccessMessage();
-//     expect(await productPage.getCartCount()).toBeGreaterThan(0);
-// });
 
 
