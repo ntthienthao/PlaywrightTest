@@ -21,14 +21,12 @@ export class LoginPage extends BasePage {
 
 
     async login(email: string, password: string): Promise<void> {
-        // await this.fill(this.emailInput, email);
-        // await this.fill(this.passwordInput, password);
-        // await this.click(this.loginButton);
-            await this.fill(this.emailInput, email);
-    await this.fill(this.passwordInput, password);
-    await this.click(this.loginButton);
 
-    await this.page.waitForLoadState('domcontentloaded');
+        await this.fill(this.emailInput, email);
+        await this.fill(this.passwordInput, password);
+        await this.click(this.loginButton);
+
+        await this.page.waitForLoadState('domcontentloaded');
     }
 
     async signUp(name: string, email: string): Promise<void> {
@@ -72,7 +70,8 @@ export class LoginPage extends BasePage {
 
     async getSignUpFillOutMessage(): Promise<string> {
 
-        return (await this.signUpFillOutMessage) ?? '';}
+        return (await this.signUpFillOutMessage) ?? '';
+    }
 
     async getAccountName(): Promise<string> {
         return await this.page.getByRole('textbox', { name: 'Name' }).textContent() ?? '';
@@ -190,9 +189,9 @@ export class LoginPage extends BasePage {
 
     private get signInFillOutMessage() {
         return this.emailInput.evaluate(
-    (element: HTMLInputElement) => element.validationMessage
-);
-}
+            (element: HTMLInputElement) => element.validationMessage
+        );
+    }
 
     private get signUpFillOutMessage() {
         return this.signUpNameInput.evaluate(
@@ -201,7 +200,7 @@ export class LoginPage extends BasePage {
     }
 
 
-    
+
 
 
 }

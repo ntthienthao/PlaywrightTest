@@ -7,7 +7,7 @@ export class ProductPage extends BasePage {
         super(page);
     }
 
-//search elements locator
+    //search elements locator
     private get searchInput() {
         return this.page.locator('#search_product');
     }
@@ -71,14 +71,14 @@ export class ProductPage extends BasePage {
         return this.page.locator('a[href="/category_products/5"]');
     }
 
-//brand list elements locator
+    //brand list elements locator
 
     private get brandSection() {
         return this.page.locator('.brands_products');
     }
 
-    
-// first product card elements locator
+
+    // first product card elements locator
 
     private get firstProductCard() {
         return this.page.locator('.product-image-wrapper').first();
@@ -90,8 +90,8 @@ export class ProductPage extends BasePage {
 
     private get firstProductName() {
         return this.page
-    .locator('.product-image-wrapper .productinfo p')
-    .first();
+            .locator('.product-image-wrapper .productinfo p')
+            .first();
     }
 
     private get firstProductPrice() {
@@ -100,8 +100,8 @@ export class ProductPage extends BasePage {
 
     private get firstProductAddToCartButton() {
         return this.firstProductCard
-        .locator('.productinfo')
-        .locator('.add-to-cart');
+            .locator('.productinfo')
+            .locator('.add-to-cart');
     }
 
     private get firstProductViewProductButton() {
@@ -109,7 +109,7 @@ export class ProductPage extends BasePage {
     }
 
 
-// add to cart success message locator
+    // add to cart success message locator
     private get addToCartSuccessMessage() {
         return this.page.locator('#cartModal .modal-body');
     }
@@ -132,21 +132,10 @@ export class ProductPage extends BasePage {
 
 
     async searchProduct(query: string) {
-    console.log('Current URL:', this.page.url());
 
-    console.log(
-        'Search input count:',
-        await this.searchInput.count()
-    );
-
-    console.log(
-        'Page title:',
-        await this.page.title()
-    );
-
-    await this.searchInput.fill(query);
-    await this.searchButton.click();
-}
+        await this.searchInput.fill(query);
+        await this.searchButton.click();
+    }
 
 
     async getCategoryList() {
@@ -237,74 +226,45 @@ export class ProductPage extends BasePage {
         return { name, price };
     }
 
-    async getSearchInput(){
+    async getSearchInput() {
         return await this.searchInput;
     }
 
     async getSearchResults(): Promise<string[]> {
-    return await this.page
-        .locator('.product-image-wrapper .productinfo p')
-        .allInnerTexts();
-}
+        return await this.page
+            .locator('.product-image-wrapper .productinfo p')
+            .allInnerTexts();
+    }
 
     async getFirstProductInfo() {
-    const name = await this.firstProductName.innerText();
-    const price = await this.getText(this.firstProductPrice);
+        const name = await this.firstProductName.innerText();
+        const price = await this.getText(this.firstProductPrice);
 
-    return { name, price };
-}
-
-    // async addFirstProductToCart() {
-    //     await this.firstProductCard.hover();
-    //     await this.firstProductAddToCartButton.click();
-
-    // }
+        return { name, price };
+    }
 
     async addFirstProductToCart() {
-    await this.firstProductCard.hover();
-    await this.firstProductAddToCartButton.click();
+        await this.firstProductCard.hover();
+        await this.firstProductAddToCartButton.click();
 
-    await this.successViewCart.waitFor({
-        state: 'visible'
-    });
-}
-
-//     async addFirstProductToCart() {
-//     await this.firstProductCard.hover();
-
-//     const buttons = this.firstProductCard.locator('.add-to-cart');
-
-//     const count = await buttons.count();
-//     console.log('Total buttons:', count);
-
-//     const elements = await buttons.evaluateAll(elements =>
-//         elements.map((element, index) => ({
-//             index,
-//             html: element.outerHTML,
-//             parentHTML: element.parentElement?.outerHTML
-//         }))
-//     );
-
-//     console.log(JSON.stringify(elements, null, 2));
-// }
+        await this.successViewCart.waitFor({
+            state: 'visible'
+        });
+    }
 
     async getAddToCartSuccessMessage() {
         return await this.getText(this.addToCartSuccessMessage);
     }
 
-    // async clickViewCartOnSuccessMessage() {
-    //     await this.successViewCart.click();
-    // }
-
     private get successModal() {
-    return this.page.locator('.modal-content');
-}
-    
+        return this.page.locator('.modal-content');
+    }
 
 
-async clickViewCartOnSuccessMessage() {
-    await this.successViewCart.click();
-}
+
+    async clickViewCartOnSuccessMessage() {
+        await this.successViewCart.click();
+    }
 
     async clickContinueShoppingOnSuccessMessage() {
         await this.successContinueShopping.click();

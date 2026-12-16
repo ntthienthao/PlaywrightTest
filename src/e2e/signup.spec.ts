@@ -6,7 +6,7 @@ const userSignUp = userTestData.validSignup();
 const userSignIn = userTestData.validLogin();
 const emptyUser = userTestData.emptyCredentials();
 
-test('Sign Up-01: sign up with valid credentials', async ({ loginPage, homePage }) => {
+test('@regression Sign Up-01: sign up with valid credentials', async ({ loginPage, homePage }) => {
     await loginPage.open();
     await loginPage.signUp(userSignUp.fullName, userSignUp.email);
     console.log('userSignUp.email:', userSignUp.email);
