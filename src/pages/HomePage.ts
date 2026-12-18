@@ -8,8 +8,6 @@ export class HomePage extends BasePage {
   }
   private get heading() { 
     return this.page.getByRole('heading', { name: 'AutomationExercise' }); }
-  private get loginLink() { 
-    return this.page.locator('a[href="/login"]'); }
 
   private get deleteAccountLink() {
     return this.page.locator('a[href="/delete_account"]');
@@ -32,10 +30,6 @@ export class HomePage extends BasePage {
   async getHeadingText(): Promise<string> { 
     return this.getText(this.heading); }
 
-  async goToLogin(): Promise<void> {
-    await this.click(this.loginLink);
-  }
-
   async deleteAccount(): Promise<void> {
     await this.click(this.deleteAccountLink);
   }
@@ -44,7 +38,11 @@ export class HomePage extends BasePage {
     return (await this.deleteAccountSuccessMessage.textContent()) ?? '';
   }
 
-  async isLoggedInAsUser(): Promise<boolean> {
-    return await this.isVisible(this.loginAsUserLink);
+  // isVisible() doesn't wait, so right after login/signup it can read the page
+  // before the redirect finishes. Wait for the banner instead.
+  async isLoggedInAsUser(timeout = 10_000): Promise<boolean> {
+    return this.loginAsUserLink
+      .waitFor({ state: 'visible', timeout })
+      .then(() => true, () => false);
   }
 }

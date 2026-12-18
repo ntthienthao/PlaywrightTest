@@ -1,4 +1,4 @@
-import { createFakeUser, userTestData } from '../data/factories/user.factory';
+import { userTestData } from '../data/factories/user.factory';
 import { test, expect } from '../fixtures/mySite.fixture';
 
 
@@ -6,10 +6,9 @@ const userSignUp = userTestData.validSignup();
 const userSignIn = userTestData.validLogin();
 const emptyUser = userTestData.emptyCredentials();
 
-test('@regression Sign Up-01: sign up with valid credentials', async ({ page, loginPage, homePage }) => {
+test('@regression Sign Up-01: sign up with valid credentials', async ({ loginPage, homePage }) => {
     await loginPage.open();
     await loginPage.signUp(userSignUp.fullName, userSignUp.email);
-    console.log('userSignUp.email:', userSignUp.email);
     expect(await loginPage.getSignUpFormTitle()).toContain('Enter Account Information');
     await loginPage.fillAccountDetails(userSignUp.password, userSignUp.firstName, userSignUp.lastName, userSignUp.address, userSignUp.country, userSignUp.state, userSignUp.city, userSignUp.zipCode, userSignUp.mobileNumber);
     expect(await loginPage.getSignUpSuccessMessage()).toContain('Account Created!');

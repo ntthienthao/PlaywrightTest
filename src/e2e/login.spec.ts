@@ -1,4 +1,4 @@
-import { createFakeUser, userTestData } from '@data/factories/user.factory';
+import { userTestData } from '@data/factories/user.factory';
 import { test, expect } from '@fixtures/mySite.fixture';
 
 const userSignIn = userTestData.validLogin();

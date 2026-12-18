@@ -1,7 +1,7 @@
 import { test, expect } from '@fixtures/mySite.fixture';
 
 
-test('@smoke @regression CART-01: User can view the cart', async ({ page, cartPage, productPage }) => {
+test('@smoke @regression CART-01: User can view the cart', async ({ cartPage, productPage }) => {
   await productPage.open();
   await productPage.addFirstProductToCart();
   await productPage.clickViewCartOnSuccessMessage();
@@ -9,12 +9,11 @@ test('@smoke @regression CART-01: User can view the cart', async ({ page, cartPa
   expect(await cartPage.getCartItems()).toBeGreaterThan(0);
 });
 
-test('@smoke @regression CART-02: User can remove a product from the cart', async ({ page, cartPage, productPage }) => {
+test('@smoke @regression CART-02: User can remove a product from the cart', async ({ cartPage, productPage }) => {
   await productPage.open();
   await productPage.addFirstProductToCart();
   await productPage.clickViewCartOnSuccessMessage();
   await cartPage.removeProductFromCart();
-  await page.waitForTimeout(1000);
   await expect.poll(() => cartPage.getCartItems()).toBe(0);
   await expect.poll(() => cartPage.isEmptyCartMessageDisplayed()).toBe(true);
 });

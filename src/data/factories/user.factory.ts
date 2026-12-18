@@ -48,7 +48,7 @@ export function createFakeUser(overrides: Partial<FakeUser> = {}): FakeUser {
         state: faker.location.state(),
         city: faker.location.city(),
         zipCode: faker.location.zipCode(),
-        mobileNumber: faker.phone.number('+1-###-###-####'),
+        mobileNumber: faker.helpers.replaceSymbols('+1-###-###-####'),
         ...overrides,
     };
 }

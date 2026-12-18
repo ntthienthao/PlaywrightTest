@@ -12,7 +12,16 @@ type MyFixtures = {
 
 };
 
+// The site serves Google ads (incl. full-screen vignettes) that cover the page
+// and swallow clicks at random. Block them so UI tests are deterministic.
+const AD_HOSTS = /googlesyndication\.com|doubleclick\.net|googleadservices\.com|adservice\.google\.|fundingchoicesmessages\.google\.com|googletagservices\.com/;
+
 export const test = base.extend<MyFixtures>({
+  context: async ({ context }, use) => {
+    await context.route(AD_HOSTS, route => route.abort());
+    await use(context);
+  },
+
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },

@@ -11,8 +11,6 @@ test('@regression PROD-02: Searching for a product returns results', async ({ pr
 
     const searchResults = await productPage.getSearchResults();
 
-    console.log('Search results:', searchResults);
-
     expect(searchResults.length).toBeGreaterThan(0);
     expect(searchResults[0]).toContain('Winter');
 
@@ -25,7 +23,6 @@ test('@regression PROD-02: Searching for a product returns results', async ({ pr
 
 test('PROD-03:Product page show category list', async ({ productPage }) => {
     await productPage.open();
-    await productPage.getCategoryList();
     expect(await productPage.getCategoryList()).toBeTruthy();
     expect(await productPage.getWomenCategory()).toBeTruthy();
     expect(await productPage.getMenCategory()).toBeTruthy();
@@ -35,23 +32,23 @@ test('PROD-03:Product page show category list', async ({ productPage }) => {
 test('PROD-04:Women category show enough subcategories', async ({ productPage }) => {
     await productPage.open();
     await productPage.expandWomenCategory();
-    expect(await productPage.getDressesCategory()).toBeTruthy();
-    expect(await productPage.getTopCategory()).toBeTruthy();
-    expect(await productPage.getSareeCategory()).toBeTruthy();
+    await expect(productPage.getDressesCategory()).toBeVisible();
+    await expect(productPage.getTopCategory()).toBeVisible();
+    await expect(productPage.getSareeCategory()).toBeVisible();
 });
 
 test('PROD-05:Men category show enough subcategories', async ({ productPage }) => {
     await productPage.open();
     await productPage.expandMenCategory();
-    expect(await productPage.getTShirtsCategory()).toBeTruthy();
-    expect(await productPage.getJeansCategory()).toBeTruthy();
+    await expect(productPage.getTShirtsCategory()).toBeVisible();
+    await expect(productPage.getJeansCategory()).toBeVisible();
 });
 
 test('PROD-06:Kids category show enough subcategories', async ({ productPage }) => {
     await productPage.open();
     await productPage.expandKidsCategory();
-    expect(await productPage.getKidsDressCategory()).toBeTruthy();
-    expect(await productPage.getKidsTShirtsCategory()).toBeTruthy();
+    await expect(productPage.getKidsDressCategory()).toBeVisible();
+    await expect(productPage.getKidsTShirtsCategory()).toBeVisible();
 });
 
 
@@ -75,6 +72,5 @@ test('PROD-09: Back to shop after adding product to cart', async ({ productPage 
     await productPage.clickContinueShoppingOnSuccessMessage();
     expect(await productPage.getAllProducts()).toBeTruthy();
 });
-
 
 

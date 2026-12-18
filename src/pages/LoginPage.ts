@@ -47,17 +47,9 @@ export class LoginPage extends BasePage {
 
         await this.fill(this.accountZipCodeInput, zipCode);
 
-        await this.accountZipCodeInput.fill(zipCode);
-
         await this.fill(this.accountMobileNumberInput, mobileNumber);
 
         await this.click(this.createAccountButton);
-    }
-
-    async signUpAlreadyRegisteredUser(name: string, email: string): Promise<void> {
-        await this.fill(this.signUpNameInput, name);
-        await this.fill(this.signUpEmailInput, email);
-        await this.click(this.signUpButton);
     }
 
     async clickContinueButton(): Promise<void> {
@@ -71,14 +63,6 @@ export class LoginPage extends BasePage {
     async getSignUpFillOutMessage(): Promise<string> {
 
         return (await this.signUpFillOutMessage) ?? '';
-    }
-
-    async getAccountName(): Promise<string> {
-        return await this.page.getByRole('textbox', { name: 'Name' }).textContent() ?? '';
-    }
-
-    async getAccountEmail(): Promise<string> {
-        return await this.page.getByRole('textbox', { name: 'Email' }).textContent() ?? '';
     }
 
 
@@ -198,9 +182,6 @@ export class LoginPage extends BasePage {
             (element: HTMLInputElement) => element.validationMessage
         );
     }
-
-
-
 
 
 }

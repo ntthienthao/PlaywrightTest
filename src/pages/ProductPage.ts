@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class ProductPage extends BasePage {
@@ -21,10 +21,6 @@ export class ProductPage extends BasePage {
         return this.page.locator('.features_items')
     }
 
-    private get productCards() {
-        return this.page.locator('.product-image-wrapper');
-    }
-
 
     //category list elements locator
     private get categorySection() {
@@ -32,7 +28,7 @@ export class ProductPage extends BasePage {
     }
 
     private get WomenCategory() {
-        return this.page.getByText('Women', { exact: true });
+        return this.categorySection.locator('a[href="#Women"]');
     }
 
     private get DressesCategory() {
@@ -48,7 +44,7 @@ export class ProductPage extends BasePage {
     }
 
     private get MenCategory() {
-        return this.page.getByText('Men', { exact: true });
+        return this.categorySection.locator('a[href="#Men"]');
     }
 
     private get TShirtsCategory() {
@@ -60,7 +56,7 @@ export class ProductPage extends BasePage {
     }
 
     private get KidsCategory() {
-        return this.page.getByText('Kids', { exact: true });
+        return this.categorySection.locator('a[href="#Kids"]');
     }
 
     private get KidsDressCategory() {
@@ -84,10 +80,6 @@ export class ProductPage extends BasePage {
         return this.page.locator('.product-image-wrapper').first();
     }
 
-    private get firstProductImage() {
-        return this.firstProductCard.locator('img');
-    }
-
     private get firstProductName() {
         return this.page
             .locator('.product-image-wrapper .productinfo p')
@@ -102,10 +94,6 @@ export class ProductPage extends BasePage {
         return this.firstProductCard
             .locator('.productinfo')
             .locator('.add-to-cart');
-    }
-
-    private get firstProductViewProductButton() {
-        return this.firstProductCard.getByRole('link', { name: 'View Product' });
     }
 
 
@@ -135,6 +123,8 @@ export class ProductPage extends BasePage {
 
         await this.searchInput.fill(query);
         await this.searchButton.click();
+        // Search reloads the page as /products?search=...; wait for it before reading results.
+        await this.page.waitForURL(/[?&]search=/);
     }
 
 
@@ -155,79 +145,48 @@ export class ProductPage extends BasePage {
     }
 
     async expandWomenCategory() {
-        return this.WomenCategory.click();
+        await this.WomenCategory.click();
     }
 
     async expandMenCategory() {
-        return this.MenCategory.click();
+        await this.MenCategory.click();
     }
 
     async expandKidsCategory() {
-        return this.KidsCategory.click();
+        await this.KidsCategory.click();
     }
 
-    async getDressesCategory() {
+    getDressesCategory(): Locator {
         return this.DressesCategory;
     }
 
-    async getTopCategory() {
+    getTopCategory(): Locator {
         return this.TopCategory;
     }
 
-    async getSareeCategory() {
+    getSareeCategory(): Locator {
         return this.SareeCategory;
     }
 
-    async getTShirtsCategory() {
+    getTShirtsCategory(): Locator {
         return this.TShirtsCategory;
     }
 
-    async getJeansCategory() {
+    getJeansCategory(): Locator {
         return this.JeansCategory;
     }
 
-    async getKidsDressCategory() {
+    getKidsDressCategory(): Locator {
         return this.KidsDressCategory;
     }
 
-    async getKidsTShirtsCategory() {
+    getKidsTShirtsCategory(): Locator {
         return this.KidsTShirtsCategory;
     }
 
 
-
     async getBrandList() {
         return await this.isVisible(this.brandSection);
-    }
-
-    async addProductToCart(productName: string) {
-        const product = this.page.locator(`.product-item:has-text("${productName}")`);
-        await product.locator('button[data-qa="add-to-cart"]').click();
-    }
-
-    async getCartCount() {
-        const cartCount = await this.page.locator('.cart-count').innerText();
-        return parseInt(cartCount, 10);
-    }
-
-    async selectCategory(categoryName: string) {
-        const category = this.page.locator(`.category-item:has-text("${categoryName}")`);
-        await category.click();
-    }
-
-    async getSubcategories() {
-        return await this.page.locator('.subcategory-list .subcategory-item').all();
-    }
-
-    async getProductInfo(productName: string) {
-        const product = this.page.locator(`.product-item:has-text("${productName}")`);
-        const name = await product.locator('.product-name').innerText();
-        const price = await product.locator('.product-price').innerText();
-        return { name, price };
-    }
-
-    async getSearchInput() {
-        return await this.searchInput;
     }
 
     async getSearchResults(): Promise<string[]> {
@@ -256,11 +215,6 @@ export class ProductPage extends BasePage {
         return await this.getText(this.addToCartSuccessMessage);
     }
 
-    private get successModal() {
-        return this.page.locator('.modal-content');
-    }
-
-
 
     async clickViewCartOnSuccessMessage() {
         await this.successViewCart.click();
@@ -269,9 +223,6 @@ export class ProductPage extends BasePage {
     async clickContinueShoppingOnSuccessMessage() {
         await this.successContinueShopping.click();
     }
-
-
-
 
 
 }

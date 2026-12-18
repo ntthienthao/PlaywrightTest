@@ -25,8 +25,4 @@ export abstract class BasePage {
   async selectOption(locator: Locator, value: string): Promise<void> {
   await locator.selectOption({ label: value });
 }
-
-  async hover(locator: Locator): Promise<void> {
-    await locator.hover();
-  }
 }
