@@ -1,6 +1,6 @@
 # Playwright Test Framework
 
-[![Checks](https://github.com/ntthienthao/playwright-e2e-api-framework/actions/workflows/playwright.yml/badge.svg)](https://github.com/ntthienthao/playwright-e2e-api-framework/actions/workflows/playwright.yml)
+[![Checks](https://github.com/ntthienthao/PlaywrightTest/actions/workflows/playwright.yml/badge.svg)](https://github.com/ntthienthao/PlaywrightTest/actions/workflows/playwright.yml)
 
 UI (E2E) and API tests for the demo shop [automationexercise.com](https://automationexercise.com), written with [Playwright](https://playwright.dev) and TypeScript.
 
