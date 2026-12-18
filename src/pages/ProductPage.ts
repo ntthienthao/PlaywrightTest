@@ -27,43 +27,43 @@ export class ProductPage extends BasePage {
         return this.page.locator('#accordian');
     }
 
-    private get WomenCategory() {
+    private get womenCategory() {
         return this.categorySection.locator('a[href="#Women"]');
     }
 
-    private get DressesCategory() {
+    private get dressesCategory() {
         return this.page.locator('a[href="/category_products/1"]');
     }
 
-    private get TopCategory() {
+    private get topCategory() {
         return this.page.locator('a[href="/category_products/2"]');
     }
 
-    private get SareeCategory() {
+    private get sareeCategory() {
         return this.page.locator('a[href="/category_products/7"]');
     }
 
-    private get MenCategory() {
+    private get menCategory() {
         return this.categorySection.locator('a[href="#Men"]');
     }
 
-    private get TShirtsCategory() {
+    private get tShirtsCategory() {
         return this.page.locator('a[href="/category_products/3"]');
     }
 
-    private get JeansCategory() {
+    private get jeansCategory() {
         return this.page.locator('a[href="/category_products/6"]');
     }
 
-    private get KidsCategory() {
+    private get kidsCategory() {
         return this.categorySection.locator('a[href="#Kids"]');
     }
 
-    private get KidsDressCategory() {
+    private get kidsDressCategory() {
         return this.page.locator('a[href="/category_products/4"]');
     }
 
-    private get KidsTShirtsCategory() {
+    private get kidsTShirtsCategory() {
         return this.page.locator('a[href="/category_products/5"]');
     }
 
@@ -133,55 +133,55 @@ export class ProductPage extends BasePage {
     }
 
     getWomenCategory(): Locator {
-        return this.WomenCategory;
+        return this.womenCategory;
     }
 
     getMenCategory(): Locator {
-        return this.MenCategory;
+        return this.menCategory;
     }
 
     getKidsCategory(): Locator {
-        return this.KidsCategory;
+        return this.kidsCategory;
     }
 
     async expandWomenCategory() {
-        await this.WomenCategory.click();
+        await this.womenCategory.click();
     }
 
     async expandMenCategory() {
-        await this.MenCategory.click();
+        await this.menCategory.click();
     }
 
     async expandKidsCategory() {
-        await this.KidsCategory.click();
+        await this.kidsCategory.click();
     }
 
     getDressesCategory(): Locator {
-        return this.DressesCategory;
+        return this.dressesCategory;
     }
 
     getTopCategory(): Locator {
-        return this.TopCategory;
+        return this.topCategory;
     }
 
     getSareeCategory(): Locator {
-        return this.SareeCategory;
+        return this.sareeCategory;
     }
 
     getTShirtsCategory(): Locator {
-        return this.TShirtsCategory;
+        return this.tShirtsCategory;
     }
 
     getJeansCategory(): Locator {
-        return this.JeansCategory;
+        return this.jeansCategory;
     }
 
     getKidsDressCategory(): Locator {
-        return this.KidsDressCategory;
+        return this.kidsDressCategory;
     }
 
     getKidsTShirtsCategory(): Locator {
-        return this.KidsTShirtsCategory;
+        return this.kidsTShirtsCategory;
     }
 
 
