@@ -99,7 +99,7 @@ test('GET productsList returns products', async ({ apiClient }) => {
 });
 ```
 
-`ApiClient` has `get`, `post` (JSON body), `postForm` (form body) and `put`.
+`ApiClient` has `get`, `post` (JSON body), `postForm` (form body) and `put`. Read response bodies with `apiClient.json(res)` rather than `res.json()`: when the site answers with its HTML "heavy load" page, the error then names the URL, status and body instead of `Unexpected token '<'`.
 
 ### Conventions
 
