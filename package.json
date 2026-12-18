@@ -2,11 +2,12 @@
   "name": "practiceplaywrightagain",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
     "test": "playwright test",
     "test:e2e": "playwright test --project=e2e-chromium",
     "test:api": "playwright test --project=api",
+    "test:smoke": "playwright test --project=e2e-chromium --grep @smoke",
+    "test:regression": "playwright test --project=e2e-chromium --grep @regression",
     "report": "playwright show-report"
   },
   "keywords": [],
