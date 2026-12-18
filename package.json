@@ -1,17 +1,18 @@
 {
-  "name": "practiceplaywrightagain",
+  "name": "playwright-e2e-api-framework",
   "version": "1.0.0",
-  "description": "",
+  "description": "UI (E2E) and API test automation for automationexercise.com with Playwright and TypeScript",
   "scripts": {
     "test": "playwright test",
     "test:e2e": "playwright test --project=e2e-chromium",
     "test:api": "playwright test --project=api",
-    "test:smoke": "playwright test --project=e2e-chromium --grep @smoke",
-    "test:regression": "playwright test --project=e2e-chromium --grep @regression",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "typecheck": "tsc --noEmit",
     "report": "playwright show-report"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["playwright", "typescript", "test-automation", "e2e", "api-testing", "page-object-model"],
+  "author": "ntthienthao",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {

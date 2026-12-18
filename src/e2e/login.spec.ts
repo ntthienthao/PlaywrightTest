@@ -5,40 +5,32 @@ const userSignIn = userTestData.validLogin();
 const invalidUser = userTestData.invalidLogin();
 const emptyUser = userTestData.emptyCredentials();
 
-
-test('@smoke Login-01:login page shows the right heading', async ({ loginPage }) => {
+test('@smoke LOGIN-01: Login page shows the login and signup headings', async ({ loginPage }) => {
     await loginPage.open();
     expect(await loginPage.getLoginHeadingText()).toContain('Login to your account');
-    expect(await loginPage.getSignUpHeadingText()).toContain('New User Signup!');   
-})
+    expect(await loginPage.getSignUpHeadingText()).toContain('New User Signup!');
+});
 
-
-test('@smoke @regression Login-02: login with valid credentials', async ({ loginPage, homePage }) => {
-
+test('@smoke @regression LOGIN-02: Login with valid credentials', async ({ loginPage, homePage }) => {
     await loginPage.open();
     await loginPage.login(userSignIn.email, userSignIn.password);
-    // Add assertions to verify successful login  
     expect(await homePage.isLoggedInAsUser()).toBe(true);
-})
+});
 
-test('Login-03: login with invalid credentials', async ({ loginPage }) => {
+test('@regression LOGIN-03: Login with invalid credentials shows an error', async ({ loginPage }) => {
     await loginPage.open();
     await loginPage.login(invalidUser.email, invalidUser.password);
-    // Add assertions to verify failed login
-    expect(await loginPage.getErrorMessage()).toContain('Your email or password is incorrect'); // put the real text here
+    expect(await loginPage.getErrorMessage()).toContain('Your email or password is incorrect');
 });
 
-test('Login-04: login with empty credentials', async ({ loginPage }) => {
+test('@regression LOGIN-04: Login with empty credentials is blocked by validation', async ({ loginPage }) => {
     await loginPage.open();
     await loginPage.login(emptyUser.email, emptyUser.password);
-    // Add assertions to verify failed login
-    expect(await loginPage.getSignInFillOutMessage()).toContain('Please fill out this field.'); 
+    expect(await loginPage.getSignInFillOutMessage()).toContain('Please fill out this field.');
 });
 
-test('Login-05: login with incorrect format email', async ({ loginPage }) => {
+test('@regression LOGIN-05: Login with a malformed email is blocked by validation', async ({ loginPage }) => {
     await loginPage.open();
     await loginPage.login('user', 'userpassword');
-    // Add assertions to verify failed login
-    expect(await loginPage.getSignInFillOutMessage()).toContain("Please include an '@' in the email address."); 
+    expect(await loginPage.getSignInFillOutMessage()).toContain("Please include an '@' in the email address.");
 });
-

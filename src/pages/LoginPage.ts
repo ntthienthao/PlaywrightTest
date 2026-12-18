@@ -1,5 +1,6 @@
 import { Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import type { FakeUser } from '@data/factories/user.factory';
 
 export class LoginPage extends BasePage {
 
@@ -35,7 +36,8 @@ export class LoginPage extends BasePage {
         await this.click(this.signUpButton);
     }
 
-    async fillAccountDetails(password: string, firstName: string, lastName: string, address: string, country: string, state: string, city: string, zipCode: string, mobileNumber: string): Promise<void> {
+    async fillAccountDetails(user: FakeUser): Promise<void> {
+        const { password, firstName, lastName, address, country, state, city, zipCode, mobileNumber } = user;
         await this.titleMrs.check();
         await this.fill(this.accountPasswordInput, password);
         await this.fill(this.accountFirstNameInput, firstName);
