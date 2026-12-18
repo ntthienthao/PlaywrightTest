@@ -22,7 +22,10 @@ jobs:
           node-version: lts/*
           cache: npm
       - run: npm ci
-      - run: npx playwright test --list
+      - name: Type check
+        run: npm run typecheck
+      - name: List tests
+        run: npx playwright test --list
 
   api-tests:
     needs: quality
@@ -60,7 +63,7 @@ jobs:
       - name: Run UI tests
         run: npx playwright test --project=e2e-chromium
       - uses: actions/upload-artifact@v5
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: ui-report
           path: playwright-report/

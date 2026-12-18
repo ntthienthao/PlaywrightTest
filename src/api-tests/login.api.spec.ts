@@ -1,47 +1,32 @@
+import { test, expect } from '@fixtures/api.fixture';
+import { userTestData } from '@data/factories/user.factory';
 
-import { test, expect } from './../fixtures/api.fixture';
+const validUser = userTestData.validLogin();
+const invalidUser = userTestData.invalidLogin();
 
-const validUser = {
-        email: 'usertest@demo.com',
-        password: 'UserPassword123'
-    };
-
-const invalidUser = {
-        email: 'wrongemail@demo.com',
-        password: 'wrongpassword'
-    };
-
-test('POST /api/verifyLogin to verify login with valid credentials', async ({apiClient}) => {
-
-    
-
-    const res = await apiClient.postForm('verifyLogin', validUser);
-
+test('@smoke API-LOGIN-01: POST verifyLogin with valid credentials', async ({ apiClient }) => {
+    const res = await apiClient.postForm('verifyLogin', { email: validUser.email, password: validUser.password });
     const body = await res.json();
 
     expect(res.status()).toBe(200);
     expect(body.responseCode).toBe(200);
     expect(body.message).toContain('User exists!');
-})
+});
 
-test ('POST To Verify Login without email parameter', async ({ apiClient }) => {
-
-    const res = await apiClient.postForm('verifyLogin', {password: 'UserPassword123'});
-
+test('@regression API-LOGIN-02: POST verifyLogin without email returns 400', async ({ apiClient }) => {
+    const res = await apiClient.postForm('verifyLogin', { password: validUser.password });
     const body = await res.json();
 
     expect(res.status()).toBe(200);
     expect(body.responseCode).toBe(400);
-    expect(body.message).toContain('Bad request, email or password parameter is missing in POST request'); 
-})
+    expect(body.message).toContain('Bad request, email or password parameter is missing in POST request');
+});
 
-test ('POST To Verify Login with invalid credentials', async ({ apiClient }) => {
-
-    const res = await apiClient.postForm('verifyLogin', invalidUser);
-
+test('@regression API-LOGIN-03: POST verifyLogin with invalid credentials returns 404', async ({ apiClient }) => {
+    const res = await apiClient.postForm('verifyLogin', { email: invalidUser.email, password: invalidUser.password });
     const body = await res.json();
 
     expect(res.status()).toBe(200);
     expect(body.responseCode).toBe(404);
-    expect(body.message).toContain('User not found!'); 
-})
+    expect(body.message).toContain('User not found!');
+});

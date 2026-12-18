@@ -1,11 +1,12 @@
 import { faker } from '@faker-js/faker';
+import { testUser } from '../testUser';
 
 export type FakeUser = { email: string; password: string; fullName: string; firstName: string; lastName: string; address: string; country: string; state: string; city: string; zipCode: string; mobileNumber: string };
 
 export const userTestData = {
     validLogin: () => createFakeUser({
-        email: 'usertest@demo.com',
-        password: 'UserPassword123',
+        email: testUser.email,
+        password: testUser.password,
     }),
 
     invalidLogin: () => createFakeUser({

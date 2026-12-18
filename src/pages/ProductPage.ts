@@ -114,8 +114,8 @@ export class ProductPage extends BasePage {
         await this.goto('/products');
     }
 
-    async getAllProducts() {
-        return await this.isVisible(this.allProducts);
+    getProductList(): Locator {
+        return this.allProducts;
     }
 
 
@@ -128,20 +128,20 @@ export class ProductPage extends BasePage {
     }
 
 
-    async getCategoryList() {
-        return await this.isVisible(this.categorySection);
+    getCategoryList(): Locator {
+        return this.categorySection;
     }
 
-    async getWomenCategory() {
-        return await this.isVisible(this.WomenCategory);
+    getWomenCategory(): Locator {
+        return this.WomenCategory;
     }
 
-    async getMenCategory() {
-        return await this.isVisible(this.MenCategory);
+    getMenCategory(): Locator {
+        return this.MenCategory;
     }
 
-    async getKidsCategory() {
-        return await this.isVisible(this.KidsCategory);
+    getKidsCategory(): Locator {
+        return this.KidsCategory;
     }
 
     async expandWomenCategory() {
@@ -185,8 +185,8 @@ export class ProductPage extends BasePage {
     }
 
 
-    async getBrandList() {
-        return await this.isVisible(this.brandSection);
+    getBrandList(): Locator {
+        return this.brandSection;
     }
 
     async getSearchResults(): Promise<string[]> {
